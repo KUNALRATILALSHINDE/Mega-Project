@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AI Evaluator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Override container width for wider layout */
+.auth-container {
+    max-width: 1200px !important;
+    width: 95% !important;
+}
+
+.auth-card {
+    grid-template-columns: 0.8fr 1.2fr !important; /* Reversed ratio */
+    gap: 3rem !important;
+    min-height: 580px !important;
+    padding: 2.5rem !important;
+}
+
+/* Wider form container */
+.auth-form-container {
+    width: 100%;
+}
+
+/* Compact form styling - FULL WIDTH on right side */
+.auth-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+    width: 100%;
+}
+
+/* Make left welcome section more compact */
+.auth-welcome {
+    padding-right: 1.5rem !important;
+    border-right: 1px solid var(--gray-light);
+}
+
+.auth-header h1 {
+    font-size: 2rem !important;
+    margin-bottom: 0.8rem !important;
+}
+
+.auth-header p {
+    font-size: 0.95rem !important;
+    margin-bottom: 1.2rem !important;
+    line-height: 1.5;
+}
+
+.auth-features {
+    margin-top: 1.2rem !important;
+}
+
+.auth-features li {
+    margin-bottom: 0.6rem !important;
+    font-size: 0.85rem !important;
+}
+
+.auth-features li i {
+    font-size: 1rem !important;
+    width: 18px;
+}
+
+/* Make form groups more compact but better spaced */
+.form-group {
+    margin-bottom: 0.8rem !important;
+}
+
+.form-group label {
+    margin-bottom: 0.4rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.9rem !important;
+    font-size: 0.95rem !important;
+    width: 100%;
+}
+
+/* Better grid organization for form */
+.form-main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.form-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* Full width elements for important fields */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Password strength compact */
+.password-strength {
+    margin: 0.5rem 0 !important;
+    grid-column: 1 / -1;
+}
+
+.strength-bar {
+    height: 4px !important;
+    margin-bottom: 0.3rem !important;
+}
+
+.strength-text {
+    font-size: 0.75rem !important;
+}
+
+/* Compact buttons and options */
+.btn-auth {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    font-size: 1rem !important;
+    grid-column: 1 / -1;
+}
+
+.form-options {
+    margin-bottom: 0.8rem !important;
+    grid-column: 1 / -1;
+}
+
+.checkbox {
+    font-size: 0.85rem !important;
+    line-height: 1.3;
+}
+
+.auth-footer {
+    margin-top: 1rem !important;
+    padding-top: 1rem !important;
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* Dynamic fields styling */
+#dynamicFields {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Password fields side by side */
+.password-fields {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Input icons positioning */
+.input-icon {
+    top: 2.6rem !important;
+}
+
+.password-toggle {
+    top: 2.6rem !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .auth-container {
+        max-width: 1100px !important;
+    }
+    
+    .auth-card {
+        grid-template-columns: 0.9fr 1.1fr !important;
+        gap: 2.5rem !important;
+    }
+}
+
+@media (max-width: 968px) {
+    .auth-card {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .auth-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .auth-welcome {
+        padding-right: 0 !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--gray-light);
+        padding-bottom: 2rem;
+    }
+    
+    .password-fields,
+    #dynamicFields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        width: 100% !important;
+        padding: 1rem;
+    }
+    
+    .auth-card {
+        padding: 2rem !important;
+        min-height: auto !important;
+    }
+    
+    .auth-form {
+        gap: 0.8rem;
+    }
+}
+    </style>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Left Side - Compact Welcome Content -->
+            <div class="auth-welcome">
+                <div class="auth-header">
+                    <i class="fas fa-robot"></i>
+                    <h1>Join AI Evaluator</h1>
+                    <p>Create your account to experience advanced AI-powered academic assessment.</p>
+                </div>
+                <ul class="auth-features">
+                    <li><i class="fas fa-rocket"></i> Fast Evaluation</li>
+                    <li><i class="fas fa-chart-bar"></i> Performance Analytics</li>
+                    <li><i class="fas fa-shield-alt"></i> Secure Platform</li>
+                    <li><i class="fas fa-graduation-cap"></i> Role-based Access</li>
+                </ul>
+            </div>
+
+            <!-- Right Side - Wider Form Area -->
+            <div class="auth-form-container">
+                <form class="auth-form" id="signupForm">
+                    <!-- Role Selection - Full Width -->
+                    <div class="form-group full-width">
+                        <label for="signupUserType">I am a</label>
+                        <select id="signupUserType" name="userType" required onchange="toggleSignupFields()">
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                        <i class="fas fa-user-tag input-icon"></i>
+                    </div>
+
+                    <!-- Name and Basic Info - Split Columns -->
+                    <div class="form-main-column">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter full name">
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+
+                        <!-- Dynamic Fields -->
+                        <div id="dynamicFields" style="display: none;">
+                            <div class="form-group" id="idGroup">
+                                <label id="idLabel">ID Number</label>
+                                <input type="text" id="idInput" name="idNumber" placeholder="Enter ID">
+                                <i class="fas fa-id-card input-icon"></i>
+                            </div>
+
+                            <div class="form-group" id="departmentGroup">
+                                <label for="department">Department</label>
+                                <select id="department" name="department">
+                                    <option value="">department</option>
+                                    <option value="cse">Computer Science</option>
+                                    <option value="aiml">AI & ML</option>
+                                    <option value="ds">Data Science</option>
+                                    <option value="it">IT</option>
+                                    <option value="ece">Electronics</option>
+                                </select>
+                                <i class="fas fa-building input-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-side-column">
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" name="email" required placeholder="Enter email">
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+
+                        <!-- Password Fields -->
+                        <div class="password-fields">
+                            <div class="form-group">
+                                <label for="signupPassword">Password</label>
+                                <input type="password" id="signupPassword" name="password" required placeholder="password">
+                                <i class="fas fa-lock input-icon"></i>
+                                <i class="fas fa-eye password-toggle" id="passwordToggle1"></i>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm">
+                                <i class="fas fa-lock input-icon"></i>
+                                <i class="fas fa-eye password-toggle" id="passwordToggle2"></i>
+                            </div>
+                        </div>
+
+                        <!-- Password Strength -->
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength</div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Options -->
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" name="terms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="terms-link">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" name="newsletter">
+                            <span class="checkmark"></span>
+                            Send me product updates
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-loader"></div>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript remains the same as previous version
+        function toggleSignupFields() {
+            const userType = document.getElementById('signupUserType').value;
+            const dynamicFields = document.getElementById('dynamicFields');
+            const idGroup = document.getElementById('idGroup');
+            const idLabel = document.getElementById('idLabel');
+            const idInput = document.getElementById('idInput');
+            const departmentGroup = document.getElementById('departmentGroup');
+
+            if (userType === 'student' || userType === 'faculty') {
+                dynamicFields.style.display = 'grid';
+                
+                if (userType === 'student') {
+                    idLabel.textContent = 'Student ID';
+                    idInput.placeholder = 'Enter student ID';
+                    idInput.name = 'studentId';
+                } else if (userType === 'faculty') {
+                    idLabel.textContent = 'Faculty ID';
+                    idInput.placeholder = 'Enter faculty ID';
+                    idInput.name = 'facultyId';
+                }
+                
+                departmentGroup.style.display = 'block';
+            } else {
+                dynamicFields.style.display = 'none';
+            }
+        }
+
+        // Add other JavaScript functions here...
+    </script>
+</body>
+</html>

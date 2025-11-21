@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Evaluator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <nav class="dashboard-nav">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Evaluator</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div>
+                    <div class="user-name" id="userName">Admin</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-card admin">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>1,247</h3>
+                    <p>Total Papers Evaluated</p>
+                </div>
+            </div>
+            <div class="stat-card admin">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>156</h3>
+                    <p>Active Students</p>
+                </div>
+            </div>
+            <div class="stat-card admin">
+                <div class="stat-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Faculty Members</p>
+                </div>
+            </div>
+            <div class="stat-card admin">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>98.2%</h3>
+                    <p>System Accuracy</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">System Overview</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="stat-card admin">
+                            <div class="stat-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Running</h3>
+                                <p>AI Engine Status</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="stat-card admin">
+                            <div class="stat-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Online</h3>
+                                <p>Database Status</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="stat-card admin">
+                            <div class="stat-icon">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>72%</h3>
+                                <p>Storage Used</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Evaluations</h2>
+            </div>
+            <div class="card-body">
+                <ul class="file-list" id="adminEvaluationsList">
+                    <!-- Evaluations will be loaded here -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-cog"></i> System Settings
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-sync"></i> Update AI Model
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-chart-bar"></i> Generate Reports
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

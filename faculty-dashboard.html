@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - AI Evaluator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <nav class="dashboard-nav">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Evaluator</span>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar" id="userAvatar">F</div>
+                <div>
+                    <div class="user-name" id="userName">Faculty</div>
+                    <div class="user-role">Faculty</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-card faculty">
+                <div class="stat-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Papers Uploaded</p>
+                </div>
+            </div>
+            <div class="stat-card faculty">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>18</h3>
+                    <p>AI Evaluated</p>
+                </div>
+            </div>
+            <div class="stat-card faculty">
+                <div class="stat-icon">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Manually Evaluated</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Upload Answer Sheets & Model Answers</h2>
+            </div>
+            <div class="card-body">
+                <form id="uploadForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="academicYear">Academic Year</label>
+                            <select id="academicYear" name="academicYear" required>
+                                <option value="">Select Year</option>
+                                <option value="2025-26">2025-26</option>
+                                <option value="2024-25">2024-25</option>
+                                <option value="2023-24">2023-24</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <select id="year" name="year" required>
+                                <option value="">Select Year</option>
+                                <option value="first">First Year</option>
+                                <option value="second">Second Year</option>
+                                <option value="third">Third Year</option>
+                                <option value="fourth">Fourth Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="cse">Computer Science & Engineering</option>
+                                <option value="aiml">Artificial Intelligence & Machine Learning</option>
+                                <option value="ds">Data Science</option>
+                                <option value="it">Information Technology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="examType">Exam Type</label>
+                            <select id="examType" name="examType" required onchange="updateMaxMarks()">
+                                <option value="">Select Exam Type</option>
+                                <option value="mse">Mid Semester Exam (MSE)</option>
+                                <option value="ese">End Semester Exam (ESE)</option>
+                                <option value="makeup">Makeup Exam</option>
+                                <option value="quiz">Quiz</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" name="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="odd">Odd Semester</option>
+                                <option value="even">Even Semester</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxMarks">Maximum Marks</label>
+                            <input type="number" id="maxMarks" name="maxMarks" required readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject Name</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Enter subject name">
+                    </div>
+
+                    <div class="upload-area" onclick="document.getElementById('studentPapers').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Student Answer Sheets</h3>
+                        <p>Click to browse or drag & drop PDF files</p>
+                        <input type="file" id="studentPapers" multiple accept=".pdf" style="display: none;" onchange="handleFileSelect('studentPapers', 'studentFiles')">
+                        <div id="studentFiles" class="file-preview"></div>
+                    </div>
+
+                    <div class="upload-area" onclick="document.getElementById('modelAnswer').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Model Answer Key</h3>
+                        <p>Click to browse or drag & drop PDF file</p>
+                        <input type="file" id="modelAnswer" accept=".pdf" style="display: none;" onchange="handleFileSelect('modelAnswer', 'modelFiles')">
+                        <div id="modelFiles" class="file-preview"></div>
+                    </div>
+
+                    <!-- Evaluation Mode Selection -->
+                    <div class="form-group">
+                        <label class="section-label">Evaluation Mode</label>
+                        <div class="evaluation-mode-selector">
+                            <div class="mode-option">
+                                <input type="radio" id="aiEvaluation" name="evaluationMode" value="ai" checked onchange="toggleEvaluationMode()">
+                                <label for="aiEvaluation">
+                                    <i class="fas fa-robot"></i>
+                                    <div>
+                                        <h4>AI Evaluation</h4>
+                                        <p>Let our AI automatically evaluate papers using the model answer key</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="mode-option">
+                                <input type="radio" id="manualEvaluation" name="evaluationMode" value="manual" onchange="toggleEvaluationMode()">
+                                <label for="manualEvaluation">
+                                    <i class="fas fa-user-edit"></i>
+                                    <div>
+                                        <h4>Manual Evaluation</h4>
+                                        <p>Evaluate papers manually using our evaluation interface</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Evaluation Options -->
+                    <div id="aiOptions" class="ai-options">
+                        <div class="form-group">
+                            <label class="checkbox">
+                                <input type="checkbox" id="enableCrossCheck" name="enableCrossCheck" checked>
+                                <span class="checkmark"></span>
+                                Enable Cross-Checking after AI Evaluation
+                            </label>
+                            <small class="helper-text">Review and modify AI evaluations before final submission</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evaluationStrictness">Evaluation Strictness</label>
+                            <select id="evaluationStrictness" name="evaluationStrictness">
+                                <option value="lenient">Lenient</option>
+                                <option value="moderate" selected>Moderate</option>
+                                <option value="strict">Strict</option>
+                            </select>
+                            <small class="helper-text">Adjust how strictly the AI matches answers</small>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-lg" id="evaluationButton">
+                            <i class="fas fa-play-circle"></i> Start Evaluation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Evaluation Progress Modal -->
+        <div id="evaluationProgress" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Evaluation in Progress</h3>
+                    <span class="close-modal" onclick="closeProgressModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="progress-info">
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">Initializing evaluation...</div>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="processedCount">0</span>
+                                <span class="stat-label">Processed</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="totalCount">0</span>
+                                <span class="stat-label">Total</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="successCount">0</span>
+                                <span class="stat-label">Successful</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="evaluation-log" id="evaluationLog">
+                        <!-- Log messages will appear here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeProgressModal()">Cancel Evaluation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cross-Check Interface -->
+        <div id="crossCheckModal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Cross-Check AI Evaluation</h3>
+                    <span class="close-modal" onclick="closeCrossCheckModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="cross-check-container">
+                        <div class="paper-navigation">
+                            <button class="btn btn-outline btn-sm" onclick="previousPaper()">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span class="paper-counter">Paper <span id="currentPaper">1</span> of <span id="totalPapers">0</span></span>
+                            <button class="btn btn-outline btn-sm" onclick="nextPaper()">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="evaluation-comparison">
+                            <div class="ai-evaluation">
+                                <h4>AI Evaluation</h4>
+                                <div class="score-display">
+                                    <span class="score" id="aiScore">0</span>
+                                    <span class="max-marks">/ <span id="aiMaxMarks">100</span></span>
+                                </div>
+                                <div class="evaluation-details">
+                                    <h5>Question-wise Marks:</h5>
+                                    <div id="aiQuestionMarks" class="question-marks">
+                                        <!-- AI assigned marks will appear here -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="manual-adjustment">
+                                <h4>Manual Adjustment</h4>
+                                <div class="score-display">
+                                    <input type="number" class="score-input" id="manualScore" min="0" max="100" onchange="updateManualScore()">
+                                    <span class="max-marks">/ <span id="manualMaxMarks">100</span></span>
+                                </div>
+                                <div class="evaluation-details">
+                                    <h5>Adjust Question Marks:</h5>
+                                    <div id="manualQuestionMarks" class="question-marks">
+                                        <!-- Manual adjustment inputs will appear here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-answer-preview">
+                            <h4>Student Answer Sheet</h4>
+                            <div class="pdf-preview">
+                                <div class="pdf-placeholder">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <p>Student Answer Sheet Preview</p>
+                                    <button class="btn btn-outline btn-sm">
+                                        <i class="fas fa-expand"></i> View Full PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" onclick="skipPaper()">
+                            <i class="fas fa-forward"></i> Skip & Continue
+                        </button>
+                        <button class="btn btn-success" onclick="approveEvaluation()">
+                            <i class="fas fa-check"></i> Approve & Continue
+                        </button>
+                        <button class="btn btn-primary" onclick="saveAndContinue()">
+                            <i class="fas fa-save"></i> Save Adjustments
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Uploads & Evaluations</h2>
+                <div class="card-actions">
+                    <button class="btn btn-outline btn-sm" onclick="loadUploadHistory()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <ul class="file-list" id="facultyUploadsList">
+                    <!-- Upload history will be loaded here -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/faculty.js"></script>
+</body>
+</html>
